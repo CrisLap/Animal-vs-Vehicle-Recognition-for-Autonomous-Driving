@@ -89,8 +89,15 @@ The model struggles with:
 
 **Symmetric error rate**: False Positives ≈ False Negatives, indicating balanced but not perfect discrimination between classes.
 
+## Next Improvement
+
+During the transfer learning with MobileNetV2 could use 
+layers.Rescaling(2.0, offset=-1),  # [0, 1] → [-1, 1] 
+in order to allign CiFAR-10 input  to imagenet distribution. IN this way we apply the feature learned on a distribution with the same normalization.
+
 ## Usage
 
 ### Installation
 ```bash
+
 pip install -r requirements.txt
